@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket App</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Firebase SDKs -->
+  <script type="module" src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js"></script>
+  <script type="module" src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js"></script>
+</head>
+
+<body>
+  <!-- 🔑 Sign In Page -->
+  <div id="signin-page" class="page" style="display: none;">
+    <h2>Sign In</h2>
+    <form id="signin-form">
+      <label for="signin-email">Email:</label>
+      <input type="email" id="signin-email" placeholder="Enter your email" required />
+
+      <label for="signin-password">Password:</label>
+      <input type="password" id="signin-password" placeholder="Enter your password" required />
+
+      <button type="submit">Sign In</button>
+    </form>
+
+    <p>Don't have an account?
+      <a href="#" id="showSignUp">Sign Up</a>
+    </p>
+  </div>
+
+  <!-- Signup Page -->
+  <div id="signup-page" class="page hidden">
+    <h2>Sign Up</h2>
+    <form id="signup-form">
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <input type="text" id="district" placeholder="District" required>
+      <input type="text" id="upazila" placeholder="Upazila" required>
+      <button type="submit">Sign Up</button>
+      <p>Already have an account? <a href="#" id="showSignIn">Sign In</a></p>
+    </form>
+  </div>
+
+  <!-- Profile Page -->
+  <div id="profile-page" class="profile-container page hidden">
+    <!-- About Icon -->
+    <div id="about-icon" class="about-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512">
+        <path d="M248 64C146.39 64 64 146.39 64 248s82.39 184 184 184 184-82.39 184-184S349.61 64 248 64z" fill="none"
+          stroke="currentColor" stroke-miterlimit="10" stroke-width="32" />
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"
+          d="M220 220h32v116" />
+        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="32"
+          d="M208 340h88" />
+        <path d="M248 130a26 26 0 1026 26 26 26 0 00-26-26z" />
+      </svg>
+    </div>
+
+    <!-- About Modal -->
+    <div id="about-modal" class="modal">
+      <div class="modal-content">
+        <span id="close-about" class="close">&times;</span>
+        <h2>About This Website</h2>
+        <div id="about"></div>
+
+        <h3>Contact Us</h3>
+        <p>
+          <strong>Facebook:</strong> <span id="contact-facebook"></span><br>
+          <strong>Email:</strong> <span id="contact-email"></span><br>
+          <strong>WhatsApp:</strong> <span id="contact-whatsapp"></span>
+        </p>
+      </div>
+    </div>
+
+    <h2>Your Profile</h2>
+    <p><strong>Email:</strong> <span id="profile-email"></span></p>
+    <p><strong>Name:</strong> <span id="profile-name"></span></p>
+    <p><strong>Phone:</strong> <span id="profile-phone"></span></p>
+    <p><strong>District:</strong> <span id="profile-district"></span></p>
+    <p><strong>Upazila:</strong> <span id="profile-upazila"></span></p>
+
+    <h3>Your Tickets</h3>
+    <div id="tickets-list"></div>
+
+    <button id="add-ticket-btn">Add Ticket</button>
+    <button id="signout-btn">Sign Out</button>
+  </div>
+
+  <!-- Ticket Popup -->
+  <div id="ticket-popup" class="popup hidden">
+    <div class="popup-content">
+      <h3>Add Ticket</h3>
+      <input type="text" id="ticket-no" placeholder="Ticket No" required>
+      <input type="text" id="vn1" placeholder="Verification Number 1" required>
+      <input type="text" id="vn2" placeholder="Verification Number 2" required>
+      <div class="popup-actions">
+        <button id="cancel-btn">Cancel</button>
+        <button id="add-btn">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Alert Box -->
+  <div id="custom-alert" class="custom-alert">
+    <div class="custom-alert-content">
+      <p id="custom-alert-message">This is a custom alert!</p>
+      <button id="closeAlert">OK</button>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
